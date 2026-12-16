@@ -22,7 +22,7 @@ PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 47 6	* * 7	root	test -x /usr/sbin/anacron || { cd / && run-parts --report /etc/cron.weekly; }
 52 6	1 * *	root	test -x /usr/sbin/anacron || { cd / && run-parts --report /etc/cron.monthly; }
 #
-# Restart the browser at 3:00am every three days
+# Restart the Pi at 3:00am every three days
 #
-0 3 */3 * *  wpadmin  restart_browser
+0 3 */3 * *  root  reboot
 #

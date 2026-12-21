@@ -89,7 +89,7 @@ systemctl restart cron.service
 #
 echo "Updating bootloader ... please wait"
 #
-# update-initramfs -u -k all
+update-initramfs -u -k all
 #
 echo "Restoring Monitor Server name and configuration" ; sleep 1
 #

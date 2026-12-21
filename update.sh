@@ -102,6 +102,7 @@ echo "Updating bootloader ... please wait"
 echo "Restoring Monitor Server name and configuration" ; sleep 1
 #
 cp /opt/wellpass_old/site_name /opt/wellpass/
+cp /opt/wellpass_old/unifi_ip /opt/wellpass/
 #
 echo "Update Finished." ; sleep 3
 #

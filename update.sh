@@ -81,10 +81,7 @@ echo "wpadmin ALL=(ALL) NOPASSWD: /usr/bin/wp-diagnostics" >> /etc/sudoers
 rm /home/wpadmin/.profile
 rm /home/wpadmin/.bash_profile
 #
-echo "if [ -z "${DISPLAY}" ] && [ "${XDG_VTNR}" -eq 1 ]; then
-  exec startx
-fi" > /home/wpadmin/.bash_profile
-echo "sudo wp-diagnostics" >> /home/wpadmin/.bash_profile
+cat /opt/wellpass/bash_profile > /home/wpadmin/.bash_profile
 #
 # And lastly, make sure all permissions are set correctly
 #

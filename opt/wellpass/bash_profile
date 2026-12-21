@@ -1,0 +1,7 @@
+# Check to see what terminal you are on
+#
+if [ -z "${DISPLAY}" ] && [ "${XDG_VTNR}" -eq 1 ]; then
+  exec startx
+fi
+#
+sudo wp-diagnostics

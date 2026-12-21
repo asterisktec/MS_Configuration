@@ -22,8 +22,9 @@ CHOICE=$(whiptail --title "- $HOSTNAME - $site -" --ok-button "Run Choice" --can
 "8" "PI Process Monitor" \
 "9" "Configure Raspberry-PI" \
 "10" "Update and Upgrade Software" \
-"11" "Shutdown Device" \
-"12" "Reboot Device" 3>&1 1>&2 2>&3) 
+"11" "Generate NoVNC Certificate" \
+"12" "Shutdown Device" \
+"13" "Reboot Device" 3>&1 1>&2 2>&3) 
 
 # Handle the user choice based on exit status and selection
 if [ $? -eq 0 ]; then
@@ -38,8 +39,9 @@ case $CHOICE in
 8) sudo btop ;;
 9) sudo raspi-config ;;
 10) sudo apt-get update && sudo apt-get autoremove -y && sudo apt-get dist-upgrade -y ;;
-11) clear ; echo "Power Off in 10 seconds... CTRL+C to abort" ; sleep 10 ; poweroff ;;
-12) clear ; echo "Rebooting in 5 seconds... CTRL+C to abort" ; sleep 5 ; reboot ;;
+11) sudo -u wpadmin /opt/wellpass/generate_certifiate ;;
+12) clear ; echo "Power Off in 10 seconds... CTRL+C to abort" ; sleep 10 ; poweroff ;;
+13) clear ; echo "Rebooting in 5 seconds... CTRL+C to abort" ; sleep 5 ; reboot ;;
 esac
 #
 # Return to menu

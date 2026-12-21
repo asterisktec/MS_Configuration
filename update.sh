@@ -75,6 +75,8 @@ echo "Setting executable permissions on scripts." ; sleep 1
 #
 chmod +x /usr/bin/wp-diagnostics /usr/bin/change_sitename /usr/bin/change_unifi /usr/bin/restart_browser /usr/bin/hard_restart_browser /usr/bin/reboot-on-high-load
 #
+echo "wpadmin ALL=(ALL) NOPASSWD: /usr/bin/wp-diagnostics" >> /etc/sudoers
+#
 # And lastly, make sure all permissions are set correctly
 #
 echo "Setting file permissions." ; sleep 1 

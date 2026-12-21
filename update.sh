@@ -28,7 +28,7 @@ cp -r opt /
 # Install any software dependences
 echo "Checking software requirements" ; sleep 1
 #
-apt-get install bc -y
+apt-get install bc x11vnc chromium -y
 #
 # Copy over the new crontab file
 # but backup the old one just to be safe.

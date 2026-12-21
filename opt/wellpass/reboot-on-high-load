@@ -1,0 +1,55 @@
+#!/bin/bash
+
+# Configuration
+CPU_THRESHOLD=0.6                # 80% load per CPU core
+MEM_THRESHOLD=70                 # 90% memory usage threshold
+MAX_RETRIES=3                    # Reboot if high load/memory persists N times
+CHECK_FILE="/tmp/highload.counter"
+LOG_FILE="/var/log/reboot-load.log"
+MAX_LOG_SIZE=$((10 * 1024 * 1024))  # 10MB
+
+# Auto-truncate log if too large
+if [ -f "$LOG_FILE" ] && [ "$(stat -c%s "$LOG_FILE")" -ge "$MAX_LOG_SIZE" ]; then
+    echo "[!] Log file exceeded 10MB. Truncating..." >> "$LOG_FILE"
+    truncate -s 0 "$LOG_FILE"
+fi
+
+# Detect CPU cores and load threshold
+CPU_CORES=$(nproc)
+LOAD_THRESHOLD=$(echo "$CPU_CORES * $CPU_THRESHOLD" | bc)
+
+# CPU Load Check
+LOAD_AVG=$(awk '{print $1}' /proc/loadavg)
+LOAD_OK=$(echo "$LOAD_AVG < $LOAD_THRESHOLD" | bc)
+
+# Memory Check
+MEM_USED_PERCENT=$(free | awk '/Mem:/ { printf("%.0f", $3/$2 * 100) }')
+MEM_OK=$( [ "$MEM_USED_PERCENT" -lt "$MEM_THRESHOLD" ] && echo 1 || echo 0 )
+
+# Initialize counter file if needed
+if [ ! -f "$CHECK_FILE" ]; then
+    echo 0 > "$CHECK_FILE"
+fi
+
+COUNTER=$(cat "$CHECK_FILE")
+
+# Evaluate system status
+if [ "$LOAD_OK" -eq 0 ] || [ "$MEM_OK" -eq 0 ]; then
+    echo "[!] High resource usage detected at $(date):" >> "$LOG_FILE"
+    [ "$LOAD_OK" -eq 0 ] && echo "    - CPU Load: $LOAD_AVG / Threshold: $LOAD_THRESHOLD" >> "$LOG_FILE"
+    [ "$MEM_OK" -eq 0 ] && echo "    - Memory Usage: $MEM_USED_PERCENT% / Threshold: $MEM_THRESHOLD%" >> "$LOG_FILE"
+    COUNTER=$((COUNTER + 1))
+    echo "$COUNTER" > "$CHECK_FILE"
+else
+    if [ "$COUNTER" -ne 0 ]; then
+        echo "[✓] Resources back to normal at $(date): Load = $LOAD_AVG, Mem = $MEM_USED_PERCENT%" >> "$LOG_FILE"
+    fi
+    echo 0 > "$CHECK_FILE"
+fi
+
+# Reboot if over threshold for too long
+if [ "$COUNTER" -ge "$MAX_RETRIES" ]; then
+    echo "[!!!] High resource usage sustained for $MAX_RETRIES checks. Rebooting at $(date)..." >> "$LOG_FILE"
+    rm -f "$CHECK_FILE"
+    /sbin/shutdown -r now
+fi

@@ -76,6 +76,7 @@ echo "Setting file permissions." ; sleep 1
 #
 chown wpadmin:wpadmin -R /home/wpadmin/
 #
+echo "Restarting Scheduler" ; sleep 1
 #
 systemctl restart cron.service
 #

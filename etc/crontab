@@ -26,3 +26,6 @@ PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 #
 0 3 */3 * *  root  reboot
 #
+# Check the CPU for excess CPU and Memory usage
+#
+* * * * *   root  /usr/bin/reboot-on-high-load >> /var/log/reboot-load.log 2>&1

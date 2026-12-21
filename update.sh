@@ -50,6 +50,7 @@ rm /usr/bin/change_sitename
 rm /usr/bin/change_unifi
 rm /usr/bin/restart_browser
 rm /usr/bin/hard_restart_browser
+rm /usr/bin/reboot-on-high-load
 rm /home/wpadmin/.config/openbox/autostart
 rm /etc/motd
 #
@@ -59,6 +60,7 @@ ln -s /opt/wellpass/change_unifi /usr/bin/
 ln -s /opt/wellpass/restart_browser /usr/bin/
 ln -s /opt/wellpass/config/motd /etc/
 ln -s /opt/wellpass/hard_restart_browser /usr/bin/
+ln -s /opt/wellpass/reboot-on-high-load /usr/bin/
 ln -s /opt/wellpass/config/autostart /home/wpadmin/.config/openbox/
 ln -s /opt/wellpass/config/header-image.png /usr/share/plymouth/debian-logo.png
 #
@@ -66,7 +68,7 @@ ln -s /opt/wellpass/config/header-image.png /usr/share/plymouth/debian-logo.png
 #
 echo "Setting executable permissions on scripts." ; sleep 1 
 #
-chmod +x /usr/bin/wp-diagnostics /usr/bin/change_sitename /usr/bin/change_unifi /usr/bin/restart_browser /usr/bin/hard_restart_browser
+chmod +x /usr/bin/wp-diagnostics /usr/bin/change_sitename /usr/bin/change_unifi /usr/bin/restart_browser /usr/bin/hard_restart_browser /usr/bin/reboot-on-high-load
 #
 # And lastly, make sure all permissions are set correctly
 #

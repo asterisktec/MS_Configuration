@@ -39,7 +39,7 @@ case $CHOICE in
 8) sudo btop ;;
 9) sudo raspi-config ;;
 10) sudo apt-get update && sudo apt-get autoremove -y && sudo apt-get dist-upgrade -y ;;
-11) sudo -u wpadmin /opt/wellpass/generate_certifiate ;;
+11) sudo -u wpadmin /opt/wellpass/generate_certificate ;;
 12) clear ; echo "Power Off in 10 seconds... CTRL+C to abort" ; sleep 10 ; poweroff ;;
 13) clear ; echo "Rebooting in 5 seconds... CTRL+C to abort" ; sleep 5 ; reboot ;;
 esac

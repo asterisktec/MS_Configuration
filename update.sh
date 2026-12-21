@@ -78,7 +78,7 @@ echo "Setting executable permissions on scripts." ; sleep 1
 chmod +x /usr/bin/wp-diagnostics /usr/bin/change_sitename /usr/bin/change_unifi /usr/bin/restart_browser /usr/bin/hard_restart_browser /usr/bin/reboot-on-high-load
 #
 echo "wpadmin ALL=(ALL) NOPASSWD: /usr/bin/wp-diagnostics" >> /etc/sudoers
-rm /home/wpadmin/.profile
+#rm /home/wpadmin/.profile
 rm /home/wpadmin/.bash_profile
 #
 cat /opt/wellpass/bash_profile > /home/wpadmin/.bash_profile

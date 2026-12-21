@@ -57,6 +57,7 @@ rm /usr/bin/restart_browser
 rm /usr/bin/hard_restart_browser
 rm /usr/bin/reboot-on-high-load
 rm /home/wpadmin/.config/openbox/autostart
+rm /etc/xdg/openbox/autostart
 rm /etc/motd
 #
 ln -s /opt/wellpass/wp-diagnostics /usr/bin/
@@ -67,6 +68,7 @@ ln -s /opt/wellpass/config/motd /etc/
 ln -s /opt/wellpass/hard_restart_browser /usr/bin/
 ln -s /opt/wellpass/reboot-on-high-load /usr/bin/
 ln -s /opt/wellpass/config/autostart /home/wpadmin/.config/openbox/
+ln -s /opt/wellpass/config/autostart /etc/xdg/openbox/autostart
 ln -s /opt/wellpass/config/header-image.png /usr/share/plymouth/debian-logo.png
 #
 # Setting as executable

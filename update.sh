@@ -76,6 +76,7 @@ echo "Setting executable permissions on scripts." ; sleep 1
 chmod +x /usr/bin/wp-diagnostics /usr/bin/change_sitename /usr/bin/change_unifi /usr/bin/restart_browser /usr/bin/hard_restart_browser /usr/bin/reboot-on-high-load
 #
 echo "wpadmin ALL=(ALL) NOPASSWD: /usr/bin/wp-diagnostics" >> /etc/sudoers
+echo "\n#\sudo wp-diagnostics" >> /home/wpadmin/.profile
 #
 # And lastly, make sure all permissions are set correctly
 #
@@ -95,4 +96,6 @@ echo "Restoring Monitor Server name and configuration" ; sleep 1
 #
 cp /opt/wellpass_old/site_name /opt/wellpass/
 #
-echo "Update Finished."
+echo "Update Finished." ; sleep 3
+#
+sudo wp-diagnostics

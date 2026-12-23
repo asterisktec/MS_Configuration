@@ -20,4 +20,6 @@ DISPLAY=:0 chromium --disable-infobars \
   --disable-pinch \
   --overscroll-history-navigation=0 \
   --disable-features=MediaSessionService \
+  --test-type \
+  --ignore-certificate-errors \
   --kiosk "$URL" 3>&1 1>&2 2>&3 &

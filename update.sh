@@ -101,7 +101,7 @@ echo "Updating bootloader ... please wait"
 #
 # This will be enabled shortly
 #
-# update-initramfs -u -k all
+update-initramfs -u -k all
 #
 echo "Restoring Monitor Server name and configuration" ; sleep 1
 #

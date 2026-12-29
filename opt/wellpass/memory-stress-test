@@ -1,0 +1,5 @@
+#!/bin/bash
+#
+# Memory Stress Test
+#
+stress-ng --vm 1 --vm-bytes 80% --vm-keep -t 4m --vm-hang 0 &

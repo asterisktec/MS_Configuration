@@ -1,0 +1,5 @@
+#!/bin/bash
+#
+# CPU Stress Test
+#
+stress-ng --cpu 4 --cpu-load 80 -t 3m 

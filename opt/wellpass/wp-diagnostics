@@ -11,7 +11,7 @@ if [[ $(/usr/bin/id -u) -ne 0 ]]; then
 fi
 #
 # Create a visual menu box
-CHOICE=$(whiptail --title "- $HOSTNAME - $site -" --ok-button "Run Choice" --cancel-button "Exit Menu" --clear --menu "\nWellPass Diagnostics $release\nServer IP Address's: $current_ip \nUniFi IP: $unifi\nChoose an option:" 22 64 9 \
+CHOICE=$(whiptail --title "- $HOSTNAME - $site -" --ok-button "Run Choice" --cancel-button "Exit Menu" --clear --menu "\nWellPass Diagnostics $release\nServer IP Address's: $current_ip \nUniFi IP: $unifi\nVNC: https://$current_ip:6080/vnc.html" 22 64 9 \
 "1" "Check WiFi Signal" \
 "2" "Configure Network Settings" \
 "3" "Change Sitename" \

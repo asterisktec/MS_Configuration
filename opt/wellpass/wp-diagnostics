@@ -1,6 +1,7 @@
 #!/bin/bash
 #
 current_ip=$(hostname -I)
+current_ip=${var// /}
 site=$(cat /opt/wellpass/site_name)
 release=$(cat /opt/wellpass/version)
 unifi=$(cat /opt/wellpass/unifi_ip)

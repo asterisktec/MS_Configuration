@@ -28,7 +28,9 @@ cp -r opt /
 # Install any software dependences
 echo "Checking software requirements" ; sleep 1
 #
-apt-get install bc x11vnc chromium btop wavemon novnc python3-websockify openbox xorg gldriver-test plymouth plymouth-x11 plymouth-themes -y
+apt-get install bc x11vnc chromium btop wavemon novnc python3-websockify openbox xorg gldriver-test plymouth plymouth-x11 plymouth-themes rpi-splash-screen-support rpd-plym-splash -y
+#
+plymouth-set-default-theme spinfinity
 #
 # Copy over the new crontab file
 # but backup the old one just to be safe.

@@ -2,8 +2,8 @@
 
 # Configuration
 CPU_THRESHOLD=0.6                # 80% load per CPU core
-MEM_THRESHOLD=70                 # 90% memory usage threshold
-MAX_RETRIES=3                    # Reboot if high load/memory persists N times
+MEM_THRESHOLD=70                 # 70% memory usage threshold
+MAX_RETRIES=2                    # Reboot if high load/memory persists N times
 CHECK_FILE="/tmp/highload.counter"
 LOG_FILE="/var/log/reboot-load.log"
 MAX_LOG_SIZE=$((10 * 1024 * 1024))  # 10MB

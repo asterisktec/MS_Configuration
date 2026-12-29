@@ -60,6 +60,8 @@ rm /home/wpadmin/.config/openbox/autostart
 rm /etc/xdg/openbox/autostart
 rm /etc/motd
 #
+mkdir /home/wpadmin/.config/openbox/
+#
 ln -s /opt/wellpass/wp-diagnostics /usr/bin/
 ln -s /opt/wellpass/change_sitename /usr/bin/
 ln -s /opt/wellpass/change_unifi /usr/bin/

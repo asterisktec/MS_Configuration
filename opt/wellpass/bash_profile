@@ -10,7 +10,11 @@ if [ -z "${DISPLAY}" ] && [ "${XDG_VTNR}" -eq 1 ]; then
   echo "Starting server..."
   sudo php -S 0.0.0.0:80 /opt/wellpass/html/setup.php &
   echo "Server started..."
-  echo "0" > /opt/wellpass/first_run
+#
+# Disable first run page option for testing
+#
+# echo "0" > /opt/wellpass/first_run
+#
   else
     echo "First run setup already completed"
     sleep 1

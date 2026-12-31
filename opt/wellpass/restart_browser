@@ -7,7 +7,7 @@ IP_ADDR=$(cat /opt/wellpass/unifi_ip)
 #
 # Create the URL
 #
-URL="https://$IP_ADDR"
+URL="$IP_ADDR"
 #
 # Launch Chromium in kiosk mode
 #

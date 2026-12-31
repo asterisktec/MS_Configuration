@@ -12,7 +12,7 @@ $server_ip = shell_exec('hostname -I');
 <li>Make sure that you have the <strong>UniFi Controller's IP address</strong>, this is visible via the small control panel on the device itself.</li>
 <li>Make sure that you have the correct credentials for the person who is going to log into the monitoring station.</li>
 <li>Connect to the monitor station via SSH to this IP address: <?php print "$server_ip"; ?></li>
-<li>You can also make sure that the device appears in the UniFi clients, look for <?php print "$hostIp"; ?></li>  
+<li>You can also make sure that the device appears in the UniFi clients list, look for <?php print "$hostName"; ?></li>  
 <li>When prompted for the credentials, please refer to OnePassword for the correct information.</li>
 <li>Once logged in via SSH, you will be presented with the admin menu to configure the monitoring station.</li>
 <li>Set the appropriate information for the UniFi server via the admin menu and restart the browser.</li>

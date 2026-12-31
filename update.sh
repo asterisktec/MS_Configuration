@@ -25,10 +25,6 @@ echo "Moving main files to the /opt folder." ; sleep 1
 #
 cp -r opt /
 #
-echo "Moving images to the home directory." ; sleep 1
-#
-cp -r images /home/wpadmin/
-#
 # Install any software dependences
 echo "Checking software requirements or updates" ; sleep 1
 #

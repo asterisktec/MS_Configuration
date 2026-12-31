@@ -27,17 +27,6 @@ websockify -D --web=/usr/share/novnc/ --cert=/home/wpadmin/novnc.pem 6080 localh
 #
 sleep 5
 #
-# firstrun=$(cat /opt/wellpass/first_run)
-#
-# if [[ "$firstrun" == "1" ]]; then
-#  echo "127.0.0.1:80" > /opt/wellpass/unifi_ip
-#  sudo php -S 0.0.0.0:80 /opt/wellpass/setup.php &
-# fi
-#
-# Setup page has been seen so we're making sure it doesn't get shown again
-#
-echo "0" > /opt/wellpass/first_run
-#
 # Launch Chromium in kiosk mode
 #
 sed -i 's/"exited_cleanly":false/"exited_cleanly":true/' ~/.config/chromium/'Local State'

@@ -7,22 +7,22 @@ if [[ $(/usr/bin/id -u) -ne 0 ]]; then
     exit
 fi
 #
-echo "Updating the UniFi IP Address"
+echo "Updating the UniFi URL/IP Address"
 echo ""
 #
 current_setting=$(cat /opt/wellpass/unifi_ip)
 #
-echo "Current IP address is $current_setting"
+echo "Current URL/IP address is $current_setting"
 #
 echo ""
 #
-read -p "Enter the new UniFi Address: " sitename
+read -p "Enter the new UniFi Address (Remember the https:// at the front): " sitename
 #
 sitename="${sitename//[$'\n']/}"
 #
 printf "$sitename" > /opt/wellpass/unifi_ip
 #
 echo ""
-echo "System IP has been updated to $sitename as requested."
+echo "System URL/IP has been updated to $sitename as requested."
 echo "Restart browser to make changes effective." ; sleep 2
 #

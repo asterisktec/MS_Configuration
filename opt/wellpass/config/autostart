@@ -29,12 +29,12 @@ sleep 5
 #
 firstrun=$(cat /opt/wellpass/first_run)
 #
-if [[ "$firstrun" == "1" ]]; then 
-  sudo php -S 0.0.0.0:80 /opt/wellpass/setup.php &
+if [[ "$firstrun" == "1" ]]; then
   echo "127.0.0.1:80" > /opt/wellpass/unifi_ip
+  sudo php -S 0.0.0.0:80 /opt/wellpass/setup.php &
 fi
 #
-# Setup page has been seen
+# Setup page has been seen so we're making sure it doesn't get shown again
 #
 echo "0" > /opt/wellpass/first_run
 #

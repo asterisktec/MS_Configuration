@@ -86,6 +86,7 @@ rm /home/wpadmin/.bash_profile
 #
 cat /opt/wellpass/bash_profile > /home/wpadmin/.bash_profile
 chmod 666 /opt/wellpass/unifi_ip
+chmod 666 /opt/wellpass/first_run
 #
 # And lastly, make sure all permissions are set correctly
 #

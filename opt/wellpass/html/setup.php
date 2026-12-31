@@ -1,5 +1,8 @@
 <?php
-
+$hostName = gethostname();
+$hostIp = gethostbyname($hostName);
+$server_ip = shell_exec('hostname -I');
+?>
 <h2><strong>WellPass Monitor Station Setup Page</strong></h2>
 <p>Looks like you're setting up this monitor station for the first time, so lets get you started on getting things running.</p>
 <ol>

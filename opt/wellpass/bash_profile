@@ -8,7 +8,7 @@ if [ -z "${DISPLAY}" ] && [ "${XDG_VTNR}" -eq 1 ]; then
   echo "127.0.0.1:80" > /opt/wellpass/unifi_ip
   sleep 1
   echo "Starting server..."
-  sudo php -S 0.0.0.0:80 /opt/wellpass/setup.php &
+  sudo php -S 0.0.0.0:80 /opt/wellpass/html/setup.php &
   echo "Server started..."
   echo "0" > /opt/wellpass/first_run
   else

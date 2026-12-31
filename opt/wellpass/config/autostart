@@ -1,7 +1,7 @@
 #
 IP_ADDR=$(cat /opt/wellpass/unifi_ip)
 #
-URL="https://$IP_ADDR"   # dont put spaces near =
+URL="$IP_ADDR"   # dont put spaces near =
 #
 xset s on         # disable or enable screensaver
 xset s blank      # blank the screen

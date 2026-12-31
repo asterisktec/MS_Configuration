@@ -1,6 +1,10 @@
 # Check to see what terminal you are on
 #
 if [ -z "${DISPLAY}" ] && [ "${XDG_VTNR}" -eq 1 ]; then
+  if [[ "$firstrun" == "1" ]]; then
+  echo "127.0.0.1:80" > /opt/wellpass/unifi_ip
+  sudo php -S 0.0.0.0:80 /opt/wellpass/setup.php &
+  fi
   exec startx
 fi
 #

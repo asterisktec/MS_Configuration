@@ -28,6 +28,7 @@ websockify -D --web=/usr/share/novnc/ --cert=/home/wpadmin/novnc.pem 6080 localh
 sleep 5
 #
 firstrun=$(cat /opt/wellpass/first_run)
+#
 if [[$firstrun = "1"]]; then
   echo "127.0.0.1:80" > /opt/wellpass/unifi_ip
   else

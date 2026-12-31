@@ -75,7 +75,7 @@ ln -s /opt/wellpass/config/header-image.png /usr/share/plymouth/debian-logo.png
 #
 # Setting as executable
 #
-echo "Setting executable permissions on scripts." ; sleep 1 
+echo "Setting permissions on scripts and files." ; sleep 1 
 #
 chmod +x /usr/bin/wp-diagnostics /usr/bin/change_sitename /usr/bin/change_unifi /usr/bin/restart_browser /usr/bin/hard_restart_browser /usr/bin/reboot-on-high-load
 #
@@ -85,6 +85,7 @@ echo "wpadmin ALL=(ALL) NOPASSWD: /usr/bin/php" >> /etc/sudoers
 rm /home/wpadmin/.bash_profile
 #
 cat /opt/wellpass/bash_profile > /home/wpadmin/.bash_profile
+chmod 666 /opt/wellpass/unifi_ip
 #
 # And lastly, make sure all permissions are set correctly
 #

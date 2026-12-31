@@ -1,6 +1,6 @@
 # Check to see what terminal you are on
 #
-first_run =$(cat /opt/wellpass/first_run)
+first_run=$(cat /opt/wellpass/first_run)
 #
 if [ -z "${DISPLAY}" ] && [ "${XDG_VTNR}" -eq 1 ]; then
   if [[ "$first_run" == "1" ]]; then

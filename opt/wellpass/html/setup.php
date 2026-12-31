@@ -8,5 +8,5 @@ $server_ip = shell_exec('hostname -I');
 <ol>
 <li>Let's get the UniFi controller's IP address</li>
 <li>Make sure that you have the credentials handy.</li>
-<li>Connect to the monitor station via SSH to this IP address: <?php print "$server_ip" ?></li>
+<li>Connect to the monitor station via SSH to this IP address: <?php print "$server_ip"; ?></li>
 </ol>

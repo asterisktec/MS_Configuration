@@ -28,6 +28,8 @@ cp -r opt /
 # Install any software dependences
 echo "Checking software requirements or updates" ; sleep 1
 #
+apt-get update
+#
 apt-get install bc x11vnc chromium btop wavemon novnc python3-websockify openbox xorg gldriver-test plymouth plymouth-x11 plymouth-themes rpi-splash-screen-support rpd-plym-splash stress-ng php-cli -y
 #
 # Copy over the new crontab file
